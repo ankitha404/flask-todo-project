@@ -140,11 +140,12 @@ def complete_task(task_id):
 
 @app.route("/delete/<int:task_id>", methods=["POST"])
 def delete_task(task_id):
-    global tasks
-    tasks = [task for task in tasks if task["id"] != task_id]
+    tasks[:] = [
+        task for task in tasks
+        if task["id"] != task_id
+    ]
 
     return redirect("/")
-
 
 @app.route("/health")
 def health():
