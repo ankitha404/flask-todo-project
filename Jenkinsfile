@@ -45,4 +45,20 @@ pipeline {
             }
         }
     }
+
+    post {
+        success {
+            slackSend(
+                message: "SUCCESS: Flask To-Do Pipeline completed successfully! Build #${BUILD_NUMBER}",
+                color: 'good'
+            )
+        }
+
+        failure {
+            slackSend(
+                message: "FAILURE: Flask To-Do Pipeline failed! Build #${BUILD_NUMBER}",
+                color: 'danger'
+            )
+        }
+    }
 }
