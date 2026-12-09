@@ -147,6 +147,7 @@ def delete_task(task_id):
 
     return redirect("/")
 
+
 @app.route("/health")
 def health():
     return "OK", 200
