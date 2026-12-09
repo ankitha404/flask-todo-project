@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    environment {
+        PYTHON = 'C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -12,19 +16,19 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat 'py -m pip install -r requirements.txt'
+                bat '"%PYTHON%" -m pip install -r requirements.txt'
             }
         }
 
         stage('Code Quality') {
             steps {
-                bat 'py -m flake8 app.py test_app.py'
+                bat '"%PYTHON%" -m flake8 app.py test_app.py'
             }
         }
 
         stage('Run Tests') {
             steps {
-                bat 'py -m pytest -v'
+                bat '"%PYTHON%" -m pytest -v'
             }
         }
 
