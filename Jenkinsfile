@@ -37,5 +37,12 @@ pipeline {
                 bat '"C:\\Users\\user\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t flask-todo-app:%BUILD_NUMBER% .'
             }
         }
+
+        stage('Health Check') {
+            steps {
+                bat 'curl -f http://localhost:5001/health'
+                bat 'curl -f http://localhost:5002/health'
+            }
+        }
     }
 }
